@@ -1,0 +1,8 @@
+[
+  {"id":1,"title":"Women's Summer Floral Dress","aisle":"Women's Clothing","price":29.99,"image":"https://via.placeholder.com/280x280?text=Dress","badge":"us","stars":4,"reviews":128},
+  {"id":2,"title":"Men's Casual Slim Fit Shirt","aisle":"Men's Clothing","price":24.50,"image":"https://via.placeholder.com/280x280?text=Shirt","badge":"us","stars":5,"reviews":89},
+  {"id":3,"title":"Hydrating Facial Serum","aisle":"Beauty / Skincare","price":18.99,"image":"https://via.placeholder.com/280x280?text=Serum","badge":"china","stars":4,"reviews":256},
+  {"id":4,"title":"Stainless Steel Kitchen Set","aisle":"Home & Kitchen","price":39.99,"image":"https://via.placeholder.com/280x280?text=Kitchen","badge":"us","stars":5,"reviews":64},
+  {"id":5,"title":"Baby Soft Cotton Onesie","aisle":"Baby & Kids","price":14.99,"image":"https://via.placeholder.com/280x280?text=Baby","badge":"us","stars":4,"reviews":47},
+  {"id":6,"title":"Elegant Gold Necklace","aisle":"Jewelry","price":22.00,"image":"https://via.placeholder.com/280x280?text=Necklace","badge":"china","stars":5,"reviews":112}
+]

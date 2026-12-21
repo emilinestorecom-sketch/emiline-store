@@ -1,0 +1,34 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background: #fff; color: #111; }
+.header { border-bottom: 1px solid #e5e5e5; position: sticky; top: 0; background: white; z-index: 100; }
+.header-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; gap: 16px; }
+.logo { font-size: 22px; font-weight: 700; }
+.search-box { display: flex; flex: 1; max-width: 560px; }
+.search-box input { flex: 1; padding: 11px 14px; border: 2px solid #ff6a00; border-right: none; border-radius: 6px 0 0 6px; outline: none; }
+.camera-btn, .search-btn { border: 2px solid #ff6a00; background: #ff6a00; color: white; padding: 0 14px; cursor: pointer; }
+.camera-btn { background: #fff7f0; color: #ff6a00; border-left: none; border-right: none; }
+.search-btn { border-radius: 0 6px 6px 0; }
+.header-actions a { margin-left: 16px; text-decoration: none; color: #333; font-weight: 500; }
+.cart { color: #ff6a00 !important; }
+.aisle-nav { display: flex; gap: 18px; padding: 12px 20px; background: #fafafa; overflow-x: auto; }
+.aisle-nav a { text-decoration: none; color: #222; white-space: nowrap; }
+.deals-banner { background: linear-gradient(90deg, #fff7ed, #ffedd5); padding: 16px 20px; text-align: center; }
+.product-section { padding: 24px 20px; }
+.aisle-filters { display: flex; gap: 10px; overflow-x: auto; margin-bottom: 16px; }
+.filter-btn { padding: 8px 16px; border: 1px solid #ddd; background: white; border-radius: 20px; cursor: pointer; }
+.filter-btn.active { background: #ff6a00; color: white; border-color: #ff6a00; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.product-card { border: 1px solid #eee; border-radius: 10px; padding: 12px; position: relative; transition: 0.2s; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.product-card img { width: 100%; border-radius: 8px; }
+.badge { position: absolute; top: 18px; left: 18px; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px; color: white; }
+.badge.us { background: #16a34a; }
+.badge.china { background: #2563eb; }
+.title { font-size: 14px; margin: 10px 0 6px; height: 38px; overflow: hidden; }
+.price { font-size: 22px; font-weight: 700; color: #e11d48; }
+.stars { font-size: 13px; color: #f59e0b; margin: 4px 0 10px; }
+.add-btn { width: 100%; padding: 9px; background: #111; color: white; border: none; border-radius: 6px; cursor: pointer; }
+.add-btn:hover { background: #ff6a00; }
+.menu-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; }
+@media (max-width: 768px) { .menu-toggle { display: block; } .product-grid { grid-template-columns: repeat(2, 1fr); } }
+.footer { text-align: center; padding: 28px; color: #666; border-top: 1px solid #eee; margin-top: 30px; }

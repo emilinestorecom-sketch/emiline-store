@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emiline Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="logo">Emiline Store</div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for products...">
+        <button class="camera-btn">📷</button>
+        <button class="search-btn">Search</button>
+      </div>
+      <div class="header-actions">
+        <a href="account.html">Account</a>
+        <a href="orders.html">Orders</a>
+        <a href="cart.html" class="cart">Cart (<span id="cartCount">0</span>)</a>
+      </div>
+    </div>
+    <nav class="aisle-nav" id="aisleNav">
+      <a href="#">Women's Clothing</a>
+      <a href="#">Men's Clothing</a>
+      <a href="#">Beauty / Skincare</a>
+      <a href="#">Jewelry</a>
+      <a href="#">Home & Kitchen</a>
+      <a href="#">Baby & Kids</a>
+    </nav>
+  </header>
+  <main>
+    <section class="deals-banner">
+      <h2>🔥 Daily Deals</h2>
+      <p>Great prices. Fast shipping from US warehouses.</p>
+    </section>
+    <section class="product-section">
+      <div class="aisle-filters">
+        <button onclick="filterAisle('all')" class="filter-btn active">All</button>
+        <button onclick="filterAisle('Women\\'s Clothing')" class="filter-btn">Women's</button>
+        <button onclick="filterAisle('Men\\'s Clothing')" class="filter-btn">Men's</button>
+        <button onclick="filterAisle('Beauty / Skincare')" class="filter-btn">Beauty</button>
+        <button onclick="filterAisle('Jewelry')" class="filter-btn">Jewelry</button>
+        <button onclick="filterAisle('Home & Kitchen')" class="filter-btn">Home</button>
+        <button onclick="filterAisle('Baby & Kids')" class="filter-btn">Baby</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </main>
+  <footer class="footer"><p>© 2026 Emiline Store</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
