@@ -66,21 +66,3 @@ function buildFilters() {
   ).join("");
 }
 buildFilters();
-document.querySelector(".search-btn").addEventListener("click", () => {
-  const query = document.getElementById("searchInput").value.toLowerCase().trim();
-  if (!query) {
-    renderProducts(allProducts);
-    return;
-  }
-  const filtered = allProducts.filter(p =>
-    p.title.toLowerCase().includes(query) ||
-    p.aisle.toLowerCase().includes(query)
-  );
-  renderProducts(filtered);
-});
-
-document.getElementById("searchInput").addEventListener("keypress", (e) => {
-  if (e.key === "Enter") {
-    document.querySelector(".search-btn").click();
-  }
-});
