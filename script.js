@@ -55,3 +55,14 @@ function toggleMenu() {
 }
 updateCartCount();
 loadProducts();
+
+const aisles = ["All","Women","Men","Unisex","Kids","Shoes","Home","Tech","Sports","Décor","Beauty","Pet","Office","Tools","Jewelry","Toys","Car Parts","Garden","Grocery","Health","Bath","Cleaning","Furniture","Wedding","Phones","Computers","Audio","Activewear","Bags","Baby","Party"];
+
+function buildFilters() {
+  const container = document.getElementById("aisleFilters");
+  if (!container) return;
+  container.innerHTML = aisles.map(a => 
+    `<button onclick="filterAisle('${a === "All" ? "all" : a}')" class="filter-btn${a === "All" ? " active" : ""}">${a}</button>`
+  ).join("");
+}
+buildFilters();
