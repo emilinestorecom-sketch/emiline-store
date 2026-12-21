@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Confirmed - Emiline Store</title>
+  <link rel="stylesheet" href="style.css">
+  <style>.confirm { text-align: center; padding: 80px 20px; }</style>
+</head>
+<body>
+  <header class="header"><div class="header-top"><div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">Emiline Store</a></div></div></header>
+  <main class="confirm">
+    <h1>Thank you for your order!</h1>
+    <p>Your order has been placed successfully.</p>
+    <a href="index.html">Continue Shopping</a>
+  </main>
+  <script>
+    if (new URLSearchParams(location.search).get("redirect_status") === "succeeded") {
+      localStorage.removeItem("cart");
+    }
+  </script>
+</body>
+</html>

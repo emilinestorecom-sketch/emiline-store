@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Emiline Store</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-page { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+    .cart-item { display: flex; gap: 16px; padding: 16px; border-bottom: 1px solid #eee; }
+    .cart-item img { width: 100px; height: 100px; object-fit: cover; border-radius: 8px; }
+    .checkout-btn { display: block; width: 100%; padding: 14px; background: #ff6a00; color: white; border: none; border-radius: 8px; font-size: 16px; margin-top: 20px; cursor: pointer; }
+    .empty { text-align: center; padding: 60px; color: #666; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">Emiline Store</a></div>
+      <div class="header-actions"><a href="index.html">Continue Shopping</a></div>
+    </div>
+  </header>
+  <main class="cart-page">
+    <h1>Your Cart</h1>
+    <div id="cartItems"></div>
+    <div id="cartSummary" style="display:none;">
+      <h2>Total: <span id="total">$0.00</span></h2>
+      <button class="checkout-btn" onclick="location.href='checkout.html'">Proceed to Checkout</button>
+    </div>
+    <div id="emptyCart" class="empty" style="display:none;"><p>Your cart is empty</p><a href="index.html">Continue Shopping</a></div>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const itemsEl = document.getElementById("cartItems");
+      const summaryEl = document.getElementById("cartSummary");
+      const emptyEl = document.getElementById("emptyCart");
+      if (cart.length === 0) {
+        itemsEl.style.display = "none";
+        summaryEl.style.display = "none";
+        emptyEl.style.display = "block";
+        return;
+      }
+      let total = 0;
+      itemsEl.innerHTML = cart.map((item, i) => {
+        total += item.price * item.qty;
+        return `<div class="cart-item">
+          <img src="${item.image}">
+          <div><h3>${item.name}</h3><div>$${item.price.toFixed(2)} × ${item.qty}</div>
+          <button onclick="removeItem(${i})">Remove</button></div>
+        </div>`;
+      }).join("");
+      document.getElementById("total").textContent = "$" + total.toFixed(2);
+      summaryEl.style.display = "block";
+    }
+    function removeItem(i) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(i, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+      updateCartCount();
+    }
+    renderCart();
+  </script>
+</body>
+</html>

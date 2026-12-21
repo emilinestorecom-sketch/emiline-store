@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product - Emiline Store</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .product-detail { max-width: 1000px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .product-images img { width: 100%; border-radius: 12px; border: 1px solid #eee; }
+    .product-info h1 { font-size: 26px; margin: 12px 0; }
+    .shipping-badge { display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; color: white; margin-bottom: 12px; }
+    .shipping-badge.us { background: #16a34a; }
+    .shipping-badge.china { background: #2563eb; }
+    .product-info .price { font-size: 32px; font-weight: 700; color: #e11d48; margin: 16px 0; }
+    .actions { display: flex; gap: 12px; margin-top: 24px; }
+    .actions button { flex: 1; padding: 14px; font-size: 16px; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; }
+    .btn-cart { background: #111; color: white; }
+    .btn-buy { background: #ff6a00; color: white; }
+    @media (max-width: 768px) { .product-detail { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">Emiline Store</a></div>
+      <div class="search-box"><input type="text" placeholder="Search..."><button class="search-btn">Search</button></div>
+      <div class="header-actions">
+        <a href="cart.html" class="cart">Cart (<span id="cartCount">0</span>)</a>
+      </div>
+    </div>
+  </header>
+  <main><div class="product-detail" id="productDetail"></div></main>
+  <script src="script.js"></script>
+  <script>
+    async function loadProduct() {
+      const id = new URLSearchParams(location.search).get("id");
+      const res = await fetch("products.json");
+      const products = await res.json();
+      const product = products.find(p => p.id == id) || products[0];
+      const badgeClass = product.badge === "us" ? "us" : "china";
+      const badgeText = product.badge === "us" ? "Ships From US - Fast" : "Ships From China";
+      const stars = "★".repeat(product.stars) + "☆".repeat(5 - product.stars);
+      document.getElementById("productDetail").innerHTML = `
+        <div class="product-images"><img src="${product.image}" alt="${product.title}"></div>
+        <div class="product-info">
+          <div class="shipping-badge ${badgeClass}">${badgeText}</div>
+          <h1>${product.title}</h1>
+          <div class="stars">${stars} (${product.reviews} reviews)</div>
+          <div class="price">$${product.price.toFixed(2)}</div>
+          <div class="actions">
+            <button class="btn-cart" onclick="addToCart('${product.title}', ${product.price}, '${product.image}')">Add to Cart</button>
+            <button class="btn-buy" onclick="location.href='checkout.html'">Buy Now</button>
+          </div>
+        </div>`;
+    }
+    loadProduct();
+  </script>
+</body>
+</html>

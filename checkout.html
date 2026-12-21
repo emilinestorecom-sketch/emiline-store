@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Emiline Store</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://js.stripe.com/v3/"></script>
+  <style>
+    .checkout { max-width: 500px; margin: 40px auto; padding: 0 20px; }
+    #payment-element { margin: 20px 0; }
+    .pay-btn { width: 100%; padding: 14px; background: #ff6a00; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    .pay-btn:disabled { background: #ccc; }
+  </style>
+</head>
+<body>
+  <header class="header"><div class="header-top"><div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">Emiline Store</a></div></div></header>
+  <main class="checkout">
+    <h1>Checkout</h1>
+    <div id="payment-element"></div>
+    <div id="payment-message" style="color:#e11d48;margin:10px 0;"></div>
+    <button id="submit-button" class="pay-btn" disabled>Place Order</button>
+  </main>
+  <script>
+    const stripe = Stripe("pk_test_YOUR_PUBLISHABLE_KEY");
+    let elements;
+    async function init() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const amount = Math.round(total * 100);
+      if (amount < 50) { document.getElementById("payment-message").textContent = "Cart is empty"; return; }
+      const res = await fetch("/api/create-payment-intent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount })
+      });
+      const data = await res.json();
+      if (data.error) { document.getElementById("payment-message").textContent = data.error; return; }
+      elements = stripe.elements({ clientSecret: data.clientSecret });
+      const pe = elements.create("payment");
+      pe.mount("#payment-element");
+      document.getElementById("submit-button").disabled = false;
+    }
+    document.getElementById("submit-button").onclick = async () => {
+      const { error } = await stripe.confirmPayment({
+        elements,
+        confirmParams: { return_url: location.origin + "/order-confirmation.html" }
+      });
+      if (error) document.getElementById("payment-message").textContent = error.message;
+    };
+    init();
+  </script>
+</body>
+</html>
