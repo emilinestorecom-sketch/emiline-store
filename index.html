@@ -23,12 +23,27 @@
       </div>
     </div>
     <nav class="aisle-nav" id="aisleNav">
-      <a href="#">Women's Clothing</a>
-      <a href="#">Men's Clothing</a>
-      <a href="#">Beauty / Skincare</a>
-      <a href="#">Jewelry</a>
-      <a href="#">Home & Kitchen</a>
-      <a href="#">Baby & Kids</a>
+      <a href="#" onclick="filterAisle('all');return false;">All</a>
+      <a href="#" onclick="filterAisle('Women');return false;">Women</a>
+      <a href="#" onclick="filterAisle('Men');return false;">Men</a>
+      <a href="#" onclick="filterAisle('Unisex');return false;">Unisex</a>
+      <a href="#" onclick="filterAisle('Kids');return false;">Kids</a>
+      <a href="#" onclick="filterAisle('Shoes');return false;">Shoes</a>
+      <a href="#" onclick="filterAisle('Home');return false;">Home</a>
+      <a href="#" onclick="filterAisle('Tech');return false;">Tech</a>
+      <a href="#" onclick="filterAisle('Sports');return false;">Sports</a>
+      <a href="#" onclick="filterAisle('Décor');return false;">Décor</a>
+      <a href="#" onclick="filterAisle('Beauty');return false;">Beauty</a>
+      <a href="#" onclick="filterAisle('Pet');return false;">Pet</a>
+      <a href="#" onclick="filterAisle('Office');return false;">Office</a>
+      <a href="#" onclick="filterAisle('Tools');return false;">Tools</a>
+      <a href="#" onclick="filterAisle('Jewelry');return false;">Jewelry</a>
+      <a href="#" onclick="filterAisle('Toys');return false;">Toys</a>
+      <a href="#" onclick="filterAisle('Car Parts');return false;">Car Parts</a>
+      <a href="#" onclick="filterAisle('Garden');return false;">Garden</a>
+      <a href="#" onclick="filterAisle('Health');return false;">Health</a>
+      <a href="#" onclick="filterAisle('Baby');return false;">Baby</a>
+      <a href="#" onclick="filterAisle('Party');return false;">Party</a>
     </nav>
   </header>
   <main>
@@ -37,15 +52,7 @@
       <p>Great prices. Fast shipping from US warehouses.</p>
     </section>
     <section class="product-section">
-      <div class="aisle-filters">
-        <button onclick="filterAisle('all')" class="filter-btn active">All</button>
-        <button onclick="filterAisle('Women\\'s Clothing')" class="filter-btn">Women's</button>
-        <button onclick="filterAisle('Men\\'s Clothing')" class="filter-btn">Men's</button>
-        <button onclick="filterAisle('Beauty / Skincare')" class="filter-btn">Beauty</button>
-        <button onclick="filterAisle('Jewelry')" class="filter-btn">Jewelry</button>
-        <button onclick="filterAisle('Home & Kitchen')" class="filter-btn">Home</button>
-        <button onclick="filterAisle('Baby & Kids')" class="filter-btn">Baby</button>
-      </div>
+      <div class="aisle-filters" id="aisleFilters"></div>
       <div class="product-grid" id="productGrid"></div>
     </section>
   </main>
