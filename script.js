@@ -18,7 +18,7 @@ function addToCart(name, price, image) {
   alert(name + " added to cart");
 }
 async function loadProducts() {
-  const res = await fetch("products.json");
+  const res = await fetch("/api/products");
   allProducts = await res.json();
   renderProducts(allProducts);
 }
